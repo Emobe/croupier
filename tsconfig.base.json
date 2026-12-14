@@ -2,7 +2,7 @@
   "compilerOptions": {
     "lib": ["ES2022"],
     "target": "ES2022",
-    "module": "nodenext",
+    "module": "preserve",
     "moduleDetection": "force",
     "verbatimModuleSyntax": true,
     "types": [],
