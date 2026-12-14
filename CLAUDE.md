@@ -40,10 +40,10 @@ Dependencies only point down: core <- engine <- rules. Adapters (ai, react, serv
 
 ## Commands
 
-Fill in once the tooling is chosen:
+Run from the repo root:
 
-- Install:
-- Build:
-- Test all:
-- Test one package:
-- Lint:
+- Install: `bun install`
+- Build: `bun run build`
+- Test all: `bun run test`
+- Test one package: `bun run build && bun test packages/core`
+- Lint: `bun run lint`

@@ -1,0 +1,43 @@
+{
+  "name": "croupier-rules",
+  "version": "0.1.0",
+  "description": "Shared card game rules, built on croupier-engine",
+  "author": "Anthony Shuker <anthony@emobe.uk>",
+  "license": "MIT",
+  "homepage": "https://github.com/Emobe/croupier",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Emobe/croupier",
+    "directory": "packages/rules"
+  },
+  "bugs": {
+    "url": "https://github.com/Emobe/croupier/issues",
+    "email": "anthony@emobe.uk"
+  },
+  "keywords": [
+    "playing cards",
+    "typescript",
+    "cards",
+    "game"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "croupier-engine": "workspace:*"
+  },
+  "scripts": {
+    "prepublishOnly": "tsc -b"
+  }
+}
