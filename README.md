@@ -1,17 +1,20 @@
 # Croupier
 
-### A libary written in typescript for representing a pack of cards
+A TypeScript toolkit for building traditional card games. Under restructure: the packages are not yet implemented.
 
-## Usage
+| Folder            | Package           | Depends on        |
+| ----------------- | ----------------- | ----------------- |
+| `packages/core`   | `croupier`        | nothing           |
+| `packages/engine` | `croupier-engine` | `croupier`        |
+| `packages/rules`  | `croupier-rules`  | `croupier-engine` |
 
-```typescript
-import { Deck } from 'croupier';
+The previous version (`croupier` 3.x) is kept for reference in `legacy/` and at the `pre-monorepo` tag.
 
-const deck = new Deck();
-console.log(deck.Count);
+## Development
 
-const handOne = deck.take(2);
-
-console.log(deck.Count);
-console.log(handOne);
+```sh
+bun install
+bun run build
+bun run test
+bun run lint
 ```

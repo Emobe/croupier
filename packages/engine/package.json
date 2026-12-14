@@ -1,0 +1,43 @@
+{
+  "name": "croupier-engine",
+  "version": "0.1.0",
+  "description": "Game engine for traditional card games, built on croupier",
+  "author": "Anthony Shuker <anthony@emobe.uk>",
+  "license": "MIT",
+  "homepage": "https://github.com/Emobe/croupier",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Emobe/croupier",
+    "directory": "packages/engine"
+  },
+  "bugs": {
+    "url": "https://github.com/Emobe/croupier/issues",
+    "email": "anthony@emobe.uk"
+  },
+  "keywords": [
+    "playing cards",
+    "typescript",
+    "cards",
+    "game"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "croupier": "workspace:*"
+  },
+  "scripts": {
+    "prepublishOnly": "tsc -b"
+  }
+}
