@@ -37,6 +37,5 @@
   "scripts": {
     "prepublishOnly": "tsc -b"
   },
-  "dependencies": {
-  }
+  "dependencies": {}
 }
