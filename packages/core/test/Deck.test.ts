@@ -1,7 +1,7 @@
 import { mockDeck } from './Deck.mocks';
 import { SUITS, RANKS } from '../src/Card';
-import { buildDeck } from '../src/Deck';
-import { expect, test } from 'bun:test';
+import { buildDeck, shuffle } from '../src/Deck';
+import { expect, test, describe } from 'bun:test';
 
 test('Full deck in order', () => {
   const result = buildDeck({ suits: SUITS, ranks: RANKS, copies: 1 });
@@ -50,4 +50,20 @@ test('buildDeck with 2 copies has the first card at 53', () => {
   const deck = buildDeck({ suits: SUITS, ranks: RANKS, copies: 2 });
   expect(deck[0].rank).toEqual(deck[52].rank);
   expect(deck[0].suit).toEqual(deck[52].suit);
+});
+
+describe('Shuffled decks', () => {
+  test('Same seed produces same deck', () => {
+    const deckOne = buildDeck({ suits: SUITS, ranks: RANKS, doShuffle: true, seed: 42 });
+    const deckTwo = buildDeck({ suits: SUITS, ranks: RANKS, doShuffle: true, seed: 42 });
+    const result = Bun.deepEquals(deckOne, deckTwo);
+    expect(result).toBeTrue();
+  });
+
+  test('Deck contains the same cards after shuffling', () => {
+    const deck = buildDeck({ suits: SUITS, ranks: RANKS });
+    const shuffledDeck = shuffle(deck, 42);
+    const ids = (cards: Cards[]) => cards.map((card) => card.id);
+    expect(ids(shuffledDeck.cards).sort()).toEqual(ids(deck).sort());
+  });
 });
