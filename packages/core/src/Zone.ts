@@ -13,6 +13,9 @@ export type MoveResult =
   | { readonly ok: false; readonly error: string };
 
 export function deal(zone: Zone, count: number): DealResult {
+  if (count < 0) {
+    return { ok: false, error: `cannot deal a negative amount` };
+  }
   if (count > zone.cards.length) {
     return { ok: false, error: `cannot deal ${count} from "${zone.name}. It has ${zone.cards.length}"` };
   }
