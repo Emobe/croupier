@@ -1,5 +1,5 @@
 import { mockDeck } from './Deck.mocks';
-import { SUITS, RANKS } from '../src/Card';
+import { SUITS, RANKS, type Card } from '../src/Card';
 import { buildDeck, shuffle } from '../src/Deck';
 import { expect, test, describe } from 'bun:test';
 
@@ -63,7 +63,7 @@ describe('Shuffled decks', () => {
   test('Deck contains the same cards after shuffling', () => {
     const deck = buildDeck({ suits: SUITS, ranks: RANKS });
     const shuffledDeck = shuffle(deck, 42);
-    const ids = (cards: Cards[]) => cards.map((card) => card.id);
+    const ids = (cards: Card[]) => cards.map((card) => card.id);
     expect(ids(shuffledDeck.cards).sort()).toEqual(ids(deck).sort());
   });
 });
